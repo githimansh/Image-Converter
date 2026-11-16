@@ -1,0 +1,4 @@
+import type { Metadata } from "next"; import { notFound } from "next/navigation"; import { tools,toolBySlug } from "@/config/tools"; import { ToolPage } from "@/components/tools/ToolPage";
+export function generateStaticParams(){return tools.map(tool=>({tool:tool.slug}));}
+export async function generateMetadata({params}:{params:Promise<{tool:string}>}):Promise<Metadata>{const {tool:slug}=await params;const tool=toolBySlug(slug);if(!tool)return {};return {title:tool.title,description:tool.metaDescription,alternates:{canonical:tool.href},openGraph:{title:tool.title,description:tool.metaDescription,url:tool.href,type:"website"},twitter:{card:"summary",title:tool.title,description:tool.metaDescription}};}
+export default async function ToolRoute({params}:{params:Promise<{tool:string}>}){const {tool:slug}=await params;const tool=toolBySlug(slug);if(!tool)notFound();return <ToolPage tool={tool}/>;}

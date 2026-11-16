@@ -1,0 +1,33 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  FileImage, Minimize2, Maximize2, ImageDown, FileCode, RefreshCw,
+  Layers, Palette, Eraser, Images, Crop, RotateCw, FlipHorizontal,
+} from "lucide-react";
+
+export type ToolCategory = "Image" | "PDF";
+export type ToolDefinition = {
+  slug: string; name: string; description: string; category: ToolCategory;
+  href: string; formats: string; icon: LucideIcon; color: string;
+  title: string; metaDescription: string; status: "ready" | "limited";
+};
+
+export const tools: ToolDefinition[] = [
+  { slug:"jpg-to-png", name:"JPG to PNG", description:"Convert JPG and JPEG images into PNG format.", category:"Image", href:"/jpg-to-png", formats:"JPG, JPEG", icon:FileImage, color:"text-orange-600 bg-orange-50", title:"JPG to PNG Converter | SmartFileTools", metaDescription:"Convert JPG images to PNG online in your browser.", status:"ready" },
+  { slug:"jpg-to-webp", name:"JPG to WebP", description:"Convert JPG and JPEG photos into WebP images.", category:"Image", href:"/jpg-to-webp", formats:"JPG, JPEG", icon:FileImage, color:"text-emerald-700 bg-emerald-50", title:"JPG to WebP Converter | SmartFileTools", metaDescription:"Convert JPG and JPEG images to WebP in your browser.", status:"ready" },
+  { slug:"png-to-webp", name:"PNG to WebP", description:"Convert PNG images into compact WebP files.", category:"Image", href:"/png-to-webp", formats:"PNG", icon:FileImage, color:"text-teal-700 bg-teal-50", title:"PNG to WebP Converter | SmartFileTools", metaDescription:"Convert PNG images to WebP online in your browser.", status:"ready" },
+  { slug:"webp-to-png", name:"WebP to PNG", description:"Convert WebP images into PNG files.", category:"Image", href:"/webp-to-png", formats:"WebP", icon:FileImage, color:"text-violet-700 bg-violet-50", title:"WebP to PNG Converter | SmartFileTools", metaDescription:"Convert WebP images to PNG online.", status:"ready" },
+  { slug:"webp-to-jpg", name:"WebP to JPG", description:"Convert WebP images into JPG files.", category:"Image", href:"/webp-to-jpg", formats:"WebP", icon:FileImage, color:"text-amber-700 bg-amber-50", title:"WebP to JPG Converter | SmartFileTools", metaDescription:"Convert WebP images to JPG online.", status:"ready" },
+  { slug:"png-to-jpg", name:"PNG to JPG", description:"Convert PNG images into compact JPG files.", category:"Image", href:"/png-to-jpg", formats:"PNG", icon:FileImage, color:"text-orange-700 bg-orange-50", title:"PNG to JPG Converter | SmartFileTools", metaDescription:"Convert PNG images to JPG online.", status:"ready" },
+  { slug:"heic-to-jpg", name:"HEIC to JPG", description:"Convert HEIC photos to JPG when your browser supports HEIC decoding.", category:"Image", href:"/heic-to-jpg", formats:"HEIC, HEIF", icon:ImageDown, color:"text-sky-700 bg-sky-50", title:"HEIC to JPG Converter | SmartFileTools", metaDescription:"Convert HEIC photos to JPG. Browser decoding support varies by device.", status:"ready" },
+  { slug:"png-to-svg", name:"PNG to SVG", description:"Place a PNG image inside an SVG container.", category:"Image", href:"/png-to-svg", formats:"PNG", icon:FileCode, color:"text-indigo-700 bg-indigo-50", title:"PNG to SVG Converter | SmartFileTools", metaDescription:"Wrap a PNG image in SVG. This does not trace editable vector paths.", status:"ready" },
+  { slug:"gif-converter", name:"GIF Converter", description:"Export the first frame of a GIF as PNG.", category:"Image", href:"/gif-converter", formats:"GIF", icon:RefreshCw, color:"text-pink-700 bg-pink-50", title:"GIF Converter | SmartFileTools", metaDescription:"Export a GIF first frame as PNG. Animation is not preserved.", status:"ready" },
+  { slug:"compress-image", name:"Compress Image", description:"Reduce image file size using a target KB or MB size.", category:"Image", href:"/compress-image", formats:"JPG, PNG, WebP", icon:Minimize2, color:"text-emerald-600 bg-emerald-50", title:"Compress Image Online | SmartFileTools", metaDescription:"Compress images toward a target file size in KB or MB.", status:"ready" },
+  { slug:"resize-image", name:"Resize Image", description:"Resize by width, height, percentage or physical units.", category:"Image", href:"/resize-image", formats:"JPG, PNG, WebP", icon:Maximize2, color:"text-blue-600 bg-blue-50", title:"Resize Image Online | SmartFileTools", metaDescription:"Resize images in pixels, centimetres, millimetres, inches or percentage.", status:"ready" },
+  { slug:"crop-image", name:"Crop Image", description:"Crop an image by entering a custom crop area.", category:"Image", href:"/crop-image", formats:"JPG, PNG, WebP", icon:Crop, color:"text-cyan-700 bg-cyan-50", title:"Crop Image Online | SmartFileTools", metaDescription:"Crop images by custom x, y, width and height values.", status:"ready" },
+  { slug:"rotate-image", name:"Rotate & Flip", description:"Rotate images and flip them horizontally or vertically.", category:"Image", href:"/rotate-image", formats:"JPG, PNG, WebP", icon:RotateCw, color:"text-violet-700 bg-violet-50", title:"Rotate and Flip Image | SmartFileTools", metaDescription:"Rotate or flip images in your browser.", status:"ready" },
+  { slug:"white-background", name:"White Background", description:"Place your image on a clean white background.", category:"Image", href:"/white-background", formats:"JPG, PNG, WebP", icon:Layers, color:"text-slate-700 bg-slate-100", title:"Add White Background | SmartFileTools", metaDescription:"Add a white background behind transparent images.", status:"ready" },
+  { slug:"custom-background", name:"Custom Background", description:"Choose a solid background color for your image.", category:"Image", href:"/custom-background", formats:"JPG, PNG, WebP", icon:Palette, color:"text-fuchsia-700 bg-fuchsia-50", title:"Custom Background Editor | SmartFileTools", metaDescription:"Add a custom color background behind an image.", status:"ready" },
+  { slug:"remove-background", name:"Remove Background", description:"Make a selected background color transparent.", category:"Image", href:"/remove-background", formats:"JPG, PNG, WebP", icon:Eraser, color:"text-rose-700 bg-rose-50", title:"Remove Image Background | SmartFileTools", metaDescription:"Remove a selected solid color by tolerance. Not AI segmentation.", status:"ready" },
+  { slug:"image-to-pdf", name:"Image to PDF", description:"Combine JPG, PNG and WebP images into a PDF document.", category:"Image", href:"/image-to-pdf", formats:"JPG, PNG, WebP", icon:Images, color:"text-cyan-700 bg-cyan-50", title:"Image to PDF Converter | SmartFileTools", metaDescription:"Convert one or multiple images to PDF in your browser.", status:"ready" },
+];
+export const toolBySlug = (slug: string) => tools.find((tool) => tool.slug === slug);

@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Contact Us | SmartFileTools", description: "For product feedback, accessibility concerns or support questions, email himu2486@gmail.com" };
+export default function Page() { return <section className="container-page min-h-[60vh] max-w-4xl py-16"><span className="text-xs font-bold uppercase tracking-[.18em] text-violet-700">SmartFileTools</span><h1 className="mt-3 text-4xl font-black text-slate-950">Contact Us</h1><p className="mt-6 text-base leading-8 text-slate-600">For product feedback, accessibility concerns or support questions, email :- himu2486@gmail.com</p></section> }
