@@ -10,13 +10,22 @@ const adsensePublisherId = "ca-pub-7727252016579580";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+
   title: {
     default: "Free Online Image Converter & Image Tools | SmartFileTools",
     template: "%s",
   },
+
   description: siteConfig.description,
   applicationName: siteConfig.name,
+
+  // Google AdSense site verification
+  other: {
+    "google-adsense-account": adsensePublisherId,
+  },
+
   alternates: { canonical: "/" },
+
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -32,12 +41,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: "Free Online Image Converter & Image Tools | SmartFileTools",
     description: siteConfig.description,
     images: ["/og-image.png"],
   },
+
   robots: { index: true, follow: true },
 };
 
@@ -65,7 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {/* Google AdSense verification and ads script */}
+        {/* Google AdSense script for ad serving */}
         <Script
           id="google-adsense"
           async
@@ -92,6 +103,7 @@ export default function RootLayout({
               src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
               strategy="afterInteractive"
             />
+
             <Script id="google-analytics" strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
