@@ -33,25 +33,6 @@ export function ToolPage({ tool }: { tool: ToolDefinition }) {
       <section className="container-page -mt-1 max-w-4xl pb-10 sm:-mt-3 sm:pb-12">
         <ToolWorkspace slug={tool.slug} formats={tool.formats} status={tool.status} />
       </section>
-      <section className="container-page max-w-4xl pb-14 sm:pb-20">
-        <div className="grid gap-7 md:grid-cols-2 md:gap-8">
-          <div>
-            <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">How to use {tool.name}</h2>
-            <ol className="mt-3 list-inside list-decimal space-y-2 text-xs leading-6 text-slate-600 sm:mt-4 sm:space-y-3 sm:text-sm">
-              <li>Select a supported file from your device.</li>
-              <li>Adjust the available settings for your task.</li>
-              <li>Choose Process file and wait for the result.</li>
-              <li>Download the processed file to your device.</li>
-            </ol>
-          </div>
-          <div>
-            <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">About this tool</h2>
-            <p className="mt-3 text-xs leading-6 text-slate-600 sm:mt-4 sm:text-sm sm:leading-7">{tool.metaDescription} The tool runs in a modern browser and may be limited by available device memory and file complexity. Keep an original copy of important documents before processing.</p>
-            <h3 className="mt-4 text-sm font-bold text-slate-900 sm:mt-5 sm:text-base">Frequently asked question</h3>
-            <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm sm:leading-7">Are my files uploaded? Implemented browser-side operations process selected files locally on your device rather than sending them to a SmartFileTools processing server.</p>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
